@@ -1,307 +1,217 @@
-[Hemnet Scraper](https://apify.com/stable.scraper/hemnet-scraper?fpr=data)
+[Hemnet Scraper](https://apify.com/mayno/hemnet-scraper?fpr=data)
 
-# 🏠 Hemnet Scraper - Extract Swedish Real Estate Data
+# Hemnet Scraper 🇸🇪 - Sweden Real Estate Data Extractor
 
-[![Apify Actor](https://img.shields.io/badge/Apify-Actor-orange)](https://apify.com/actors)
+**Scrape property listings from Hemnet.se** — Sweden's #1 real estate platform
+with 90%+ market share. Extract prices, addresses, agent contacts, images,
+and 30+ data fields per property in structured JSON, CSV, or Excel format.
+Perfect for **Swedish real estate market analysis, property investment research,
+PropTech applications, and lead generation**.
 
-**Extract property listings from Hemnet.se** - Sweden's #1 real estate platform. This Hemnet scraper gets fastighet prices, bostad locations, mäklare details, and bostadsmarknad data with automated scraping and anti-blocking protection.
+No Hemnet API needed. No login required. Just paste a search URL and get clean,
+structured data in seconds.
 
----
+## 🎯 What You Get
 
-## 🚀 What can this Hemnet scraper extract?
+For every Swedish property listing, this scraper extracts:
 
-Transform Hemnet.se bostäder into structured data for your Swedish fastighetsmarknad projects:
+- 🏠 **Property details**: type (Villa, Lägenhet, Radhus), rooms, living area (m²),
+land area, year built, floor, amenities
+- 📍 **Location data**: address, neighborhood, city (kommun), county (län),
+distance to coast
+- 💰 **Financial info**: asking price (SEK), price per m², monthly fees (Avgift),
+annual running costs (Driftskostnad)
+- 👤 **Agent contact**: name, agency, phone, email
+- 🖼️ **Media & dates**: high-res images, viewing dates (visningar), full description
 
-🏘️ **Fastighet Listings**
+## 🚀 Quick Start (60 seconds)
 
-- Bostadspriser, rooms, kvadratmeter, addresses
-- Property types: apartments (lägenhet), houses (villa), townhouses (radhus)
-- Månadsavgift, byggår, floor levels, ownership types
+1. Click **"Try for free"** above
+2. Choose your scraping mode:
 
-📍 **Location Intelligence**
-
-- Full Swedish addresses with postnummer
-- Stadsdel, kommuner, counties (län)
-- Geographic mapping for fastighetsmarknad analysis
-
-👥 **Mäklare & Agency Data**
-
-- Real estate agent names and kontaktuppgifter
-- Fastighetsmäkleri details and phone numbers
-- Professional listings for lead generation
-
-📸 **Rich Property Details**
-
-- Property descriptions and features
-- High-quality images (optional)
-- Property characteristics and amenities
-
----
-
-## 💼 Perfect for Swedish real estate professionals
-
-### 🏢 **Fastighetsmäklare & Agents**
-
-- **Marknadsanalys**: Analyze competitor pricing in Stockholm, Göteborg, Malmö
-- **Lead generation**: Find potential säljare and köpare across Sweden
-- **Portfolio analysis**: Track fastighet trends in specific Swedish kommuner
-
-### 💰 **Fastighetsinvesterare**
-
-- **Investment opportunities**: Monitor undervalued bostäder nationwide
-- **Market trends**: Track price developments in Swedish bostadsmarknad
-- **ROI analysis**: Compare rental yields across different Swedish regioner
-
-### 📊 **Market Researchers & Analysts**
-
-- **Housing market studies**: Comprehensive Swedish property market data
-- **Price prediction models**: Historical and current market intelligence
-- **Regional analysis**: Compare housing markets across Swedish counties
-
-### 👨‍💻 **Developers & Data Scientists**
-
-- **PropTech applications**: Build Swedish real estate apps and platforms
-- **API integration**: Automated property data feeds for websites
-- **Machine learning**: Training data for Swedish housing price models
-
----
-
-## 🎯 How to scrape Hemnet fastighet data
-
-### Option 1: Search Swedish locations (Recommended)
-
-Perfect for market research and broad data collection:
+- **Search URL mode** — paste any Hemnet search URL to scrape multiple properties
 
 ```
 {
-  "mode": "search",
-  "location": "Stockholm", 
-  "propertyTypes": ["lägenhet", "villa"],
-  "priceMin": 3000000,
-  "priceMax": 8000000,
-  "roomsMin": 2,
-  "maxPages": 5,
-  "outputFormat": "json"
+  "searchUrl": "https://www.hemnet.se/bostader?location_ids[]=17744",
+  "maxPages": 5
 }
 ```
-
-**Popular Swedish locations**: Stockholm, Göteborg, Malmö, Uppsala, Västerås, Örebro, Linköping, Helsingborg, Jönköping, Norrköping
-
-### Option 2: Scrape specific Hemnet URLs
-
-Target specific properties or search results:
+- **Direct URLs mode** — paste specific property URLs to scrape individual listings
 
 ```
 {
-  "mode": "urls",
-  "urls": [
-    "https://www.hemnet.se/bostader?location_ids%5B%5D=925968",
-    "https://www.hemnet.se/bostad/lagenhet-3rum-stockholm..."
-  ],
-  "extractImages": true,
-  "outputFormat": "csv"
+  "propertyUrls": [
+    "https://www.hemnet.se/bostad/villa-5rum-vate-gotlands-kommun-19397535",
+    "https://www.hemnet.se/bostad/lagenhet-3rum-stockholm-19397536"
+  ]
 }
 ```
 
----
+1. Click **"Start"** and download results in JSON, CSV, or Excel
 
-## ⚙️ Input configuration guide
+### Input Parameters
 
-| Parameter | Type | Description | Example |
+| Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| **mode** | `string` | `"search"` for locations, `"urls"` for specific links | `"search"` |
-| **location** | `string` | Swedish city, municipality, or region | `"Göteborg"` |
-| **urls** | `array` | Specific Hemnet URLs to scrape | `["https://hemnet.se/..."]` |
-| **propertyTypes** | `array` | Property types to include | `["villa", "lägenhet"]` |
-| **priceMin/Max** | `number` | Price range in Swedish kronor (SEK) | `2000000` |
-| **roomsMin/Max** | `number` | Number of rooms filter | `3` |
-| **maxPages** | `number` | Maximum search pages to process | `10` |
-| **maxItems** | `number` | Limit total properties extracted | `100` |
-| **extractImages** | `boolean` | Include property photos | `true` |
-| **outputFormat** | `string` | Data format: `"json"` or `"csv"` | `"json"` |
+| `searchUrl` | String | No* | Hemnet search results URL |
+| `maxPages` | Integer | No | Number of pages to scrape (default: 1, max: 50) |
+| `propertyUrls` | Array | No* | Direct property URLs to scrape |
 
-### 🏠 Swedish property types supported
+*At least one of `searchUrl` or `propertyUrls` must be provided.
 
-| Swedish Term | English | Best For |
-| --- | --- | --- |
-| **lägenhet** | Apartment | Urban market analysis |
-| **villa** | House/Villa | Suburban investment research |
-| **radhus** | Townhouse | Family housing trends |
-| **parhus** | Semi-detached | Mid-market analysis |
-| **fritidshus** | Holiday home | Leisure property market |
-| **tomt** | Plot/Land | Development opportunities |
+## Output
 
----
-
-## 📋 Swedish fastighet data output
-
-Get comprehensive bostad data in clean, structured format from this Hemnet scraper:
+Each property listing includes:
 
 ```
 {
-  "url": "https://www.hemnet.se/bostad/lagenhet-stockholm...",
-  "title": "3 rum, 75 m², Södermalm - Götgatan 42",
-  "price": {
-    "amount": 5200000,
-    "currency": "SEK", 
-    "formatted": "5 200 000 kr"
-  },
+  "id": "19397535",
+  "url": "https://www.hemnet.se/bostad/villa-5rum-vate-gotlands-kommun-19397535",
+  "scraped_at": "2026-04-28T18:30:00.000Z",
+  
   "location": {
-    "address": "Götgatan 42",
-    "postalCode": "11846", 
-    "district": "Södermalm",
-    "municipality": "Stockholms kommun",
-    "county": "Stockholms län"
+    "address": "Väte Hässle 809",
+    "neighborhood": "Väte",
+    "city": "Gotlands kommun",
+    "county": "Gotlands län",
+    "distance_to_coast_m": 500
   },
-  "property": {
-    "type": "Lägenhet",
-    "rooms": "3 rum",
-    "area": 75,
-    "buildYear": 1920,
-    "floor": "2 tr",
-    "monthlyFee": 3450,
-    "ownership": "Bostadsrätt"
+  
+  "property_details": {
+    "title": "Villa i Väte",
+    "type": "Villa",
+    "tenure": "Äganderätt",
+    "rooms": 5,
+    "living_area_sqm": 120,
+    "supplemental_area_sqm": 30,
+    "land_area_sqm": 1500,
+    "formatted_land_area": "1 500 m²",
+    "year_built": 1985,
+    "floor": "1/1",
+    "amenities": ["Fiber", "Garage", "Förråd"],
+    "is_new_construction": false
   },
-     "broker": {
-     "name": "Erik Lindqvist", 
-     "agency": "Mäklarhuset Stockholm",
-     "phone": "+46 8 555 000 99"
-   },
-  "description": "Charmig 3:a med originaldetaljer...",
-  "features": ["Balkong", "Hiss", "Nära tunnelbana"],
-  "images": ["https://bilder.hemnet.se/images/..."],
-  "extractionMeta": {
-    "scrapedAt": "2024-01-15T14:30:00Z",
-    "dataSource": "structured_data"
+  
+  "financials": {
+    "asking_price_sek": 3500000,
+    "price_per_sqm": 29167,
+    "monthly_fee_sek": null,
+    "running_costs_year_sek": 25000
+  },
+  
+  "agent": {
+    "name": "Erik Svensson",
+    "agency": "Svensk Fastighetsförmedling",
+    "phone": "+46-8-555-1234",
+    "email": "erik.svensson@svenskfast.se"
+  },
+  
+  "content": {
+    "description": "Charmig villa nära havet...",
+    "viewing_dates": ["2026-05-01 10:00", "2026-05-03 14:00"],
+    "images": [
+      "https://bilder.hemnet.se/...",
+      "https://bilder.hemnet.se/..."
+    ]
   }
 }
 ```
 
-**Export formats available**: JSON, CSV, Excel, XML via Apify platform
+### Complete Field Reference
 
----
+#### Root Fields
 
-## ❓ Frequently asked questions about this Hemnet scraper
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | String | Unique Hemnet property ID |
+| `url` | String | Full URL to the property listing on Hemnet.se |
+| `scraped_at` | String (ISO 8601) | Timestamp when the property was scraped |
 
-### 🔒 Is scraping Hemnet legal?
+#### Location Object
 
-Yes, our scraper only extracts **publicly available data** from Hemnet with respectful rate limits. We comply with Hemnet's robots.txt and terms of service. Always ensure your specific use case complies with Swedish data protection laws and your jurisdiction's regulations.
+| Field | Type | Description |
+| --- | --- | --- |
+| `location.address` | String | Street address of the property |
+| `location.neighborhood` | String | Neighborhood or area name (may include district hierarchy) |
+| `location.city` | String | Municipality/city name |
+| `location.county` | String | County (län) name |
+| `location.distance_to_coast_m` | Integer/Null | Distance to nearest coastline in meters (null if not applicable) |
 
-### ⚡ How fast can I extract Swedish fastighet data?
+#### Property Details Object
 
-Processing speed depends on your requirements:
+| Field | Type | Description |
+| --- | --- | --- |
+| `property_details.title` | String | Property listing title from Hemnet |
+| `property_details.type` | String | Property type (Villa, Lägenhet, Radhus, Kedjehus, Parhus, etc.) |
+| `property_details.tenure` | String | Ownership type: "Äganderätt" (freehold), "Bostadsrätt" (tenant-ownership), "Hyresrätt" (rental) |
+| `property_details.rooms` | Float/Null | Number of rooms (e.g., 3.5 means 3 rooms + 1 small room) |
+| `property_details.living_area_sqm` | Float/Null | Living area in square meters (Boarea/Boyta) |
+| `property_details.supplemental_area_sqm` | Float/Null | Supplemental area in square meters (Biarea - e.g., attic, basement) |
+| `property_details.land_area_sqm` | Float/Null | Land/plot area in square meters (Tomtarea) |
+| `property_details.formatted_land_area` | String/Null | Human-readable land area (e.g., "1 500 m²", "2,5 hektar") |
+| `property_details.year_built` | Integer/Null | Year the property was built |
+| `property_details.floor` | String/Null | Floor information (e.g., "2/4" means 2nd floor out of 4) |
+| `property_details.amenities` | Array | List of available amenities (Fiber, Garage, Balkong, Terrass, etc.) |
+| `property_details.is_new_construction` | Boolean | True if the property is newly built/under construction |
 
-- **Search results**: ~50-100 properties per minute
-- **Detailed pages**: ~10-20 properties per minute
-- **With images**: Slower due to download requirements
+#### Financials Object
 
-**Tip**: Start with small batches (1-2 pages) to test performance for your specific needs.
+| Field | Type | Description |
+| --- | --- | --- |
+| `financials.asking_price_sek` | Integer/Null | Asking price in Swedish Kronor (SEK) |
+| `financials.price_per_sqm` | Integer/Null | Price per square meter of living area (SEK/m²) |
+| `financials.monthly_fee_sek` | Integer/Null | Monthly housing association fee (Avgift) - for Bostadsrätt properties |
+| `financials.running_costs_year_sek` | Integer/Null | Estimated annual running costs (Driftskostnad) - for Villa/Radhus properties |
 
-### 🛠️ What if the Hemnet scraper stops working?
+#### Agent Object
 
-We actively monitor Hemnet for changes and update the scraper regularly:
+| Field | Type | Description |
+| --- | --- | --- |
+| `agent.name` | String/Null | Real estate agent's full name |
+| `agent.agency` | String/Null | Real estate agency name |
+| `agent.phone` | String/Null | Agent's phone number (Swedish format) |
+| `agent.email` | String/Null | Agent's email address |
 
-1. **Check Issues tab** for known problems and solutions
-2. **Report new issues** with specific error details and URLs
-3. **Reduce scope** (fewer pages/properties) if experiencing timeouts
-4. **Contact support** for urgent business-critical issues
+#### Content Object
 
-### 📅 Can I automate regular Swedish bostad data collection?
+| Field | Type | Description |
+| --- | --- | --- |
+| `content.description` | String/Null | Full property description text from the listing |
+| `content.viewing_dates` | Array | List of scheduled open house dates in "YYYY-MM-DD HH:MM" format |
+| `content.images` | Array | List of property image URLs (high-resolution) |
 
-**Absolutely!** Use Apify's scheduling features:
+### Data Export Formats
 
-- **Daily monitoring**: Track new listings in Swedish cities
-- **Weekly reports**: Property market trends across regions
-- **Monthly analysis**: Long-term Swedish housing market data
-- **Custom intervals**: Set your preferred automation schedule
+All data can be downloaded in multiple formats:
 
-### 🌐 Does the scraper handle Swedish geographic data correctly?
+- **JSON** - Complete structured data with all fields
+- **CSV** - Tabular format (nested objects flattened)
+- **Excel** - Spreadsheet with formatted columns
+- **HTML Table** - Web-viewable table format
 
-Yes, our scraper includes **Swedish location intelligence**:
+## Use Cases
 
-- Recognizes Swedish city names (Stockholm, Göteborg, Malmö, etc.)
-- Maps municipalities and counties (län) correctly
-- Handles Swedish address formats and postal codes
-- Supports regional filtering across Sweden
+### Real Estate Agencies
 
-### 📊 How do I handle large Swedish fastighet datasets?
+- Track competitor pricing
+- Monitor market trends
+- Generate comparative market analyses
 
-**Best practices for large-scale extraction**:
+### Property Investors
 
-- Use `maxItems` parameter to control dataset size
-- Process data in smaller regional batches (by län or kommun)
-- Enable webhook notifications for completion alerts
-- Download results incrementally to manage memory usage
+- Find undervalued properties
+- Track specific listings
+- Analyze neighborhood data
 
----
+### Market Researchers
 
-## 🎯 Pro tips for Swedish fastighet data extraction with Hemnet scraper
+- Study Swedish housing market
+- Price trend analysis
+- Geographic market mapping
 
-### 🏙️ **Location targeting**
+## Tips for Best Results
 
-- **Major cities**: Use "Stockholm", "Göteborg", "Malmö" for broad market data
-- **Specific areas**: Try "Vasastan Stockholm" or "Majorna Göteborg" for neighborhood analysis
-- **Regions**: Target entire counties like "Stockholms län" for comprehensive coverage
-
-### 💡 **Optimization strategies**
-
-- **Start small**: Test with 1-2 pages before large-scale extraction
-- **Smart filtering**: Combine price + room filters to reduce noise
-- **Image strategy**: Only enable images if essential (increases processing time)
-- **Batch processing**: Split large regions into smaller geographic areas
-
-### 📈 **Data quality tips**
-
-- **Monitor runs**: Check Apify Console for detailed extraction statistics
-- **Validate results**: Cross-reference with manual Hemnet searches
-- **Error handling**: Review failed extractions and adjust parameters
-- **Regular updates**: Schedule regular runs to maintain fresh data
-
----
-
-## 🔌 Integrate with your Swedish PropTech stack
-
-**Seamless integration options**:
-
-📊 **Analytics & BI**
-
-- Export to Google Sheets for market analysis
-- Power BI dashboards for Swedish property trends
-- Tableau visualizations of regional data
-
-🔄 **Automation & Workflows**
-
-- Zapier integration for automated workflows
-- Make.com for complex data processing pipelines
-- Custom webhooks for real-time notifications
-
-💻 **Development & API**
-
-- RESTful API access for Swedish property data
-- JavaScript/Python SDK integration
-- Real-time data feeds for PropTech applications
-
-📱 **Business Applications**
-
-- CRM integration for real estate agencies
-- Lead generation systems for Swedish market
-- Investment analysis tools for property portfolios
-
----
-
-## 🏘️ More Swedish real estate data solutions
-
-**Expand your Swedish property market intelligence**:
-
-- 🏠 **Booli Scraper** - Alternative Swedish property portal data
-- 📊 **Mäklarstatistik Scraper** - Historical price data and market statistics
-- 🏢 **Commercial Property Scrapers** - Office and retail property data
-- 🔧 **Custom Solutions** - Tailored scrapers for specific Swedish real estate needs
-
-*Need a specialized solution? Contact us for custom Swedish real estate data extraction.*
-
----
-
-**🚀 Ready to extract Swedish fastighet data?** Click "Try for free" to start using this Hemnet scraper today!
-
-**💬 Need support?** Check the Issues tab or contact us for Swedish bostadsmarknad data expertise.
+1. **Use specific search filters** - Narrow your search on Hemnet.se before copying the URL
+2. **Monitor specific properties** - Use direct URLs for properties you want to track over time
+3. **Export formats** - Download results as JSON, CSV, Excel, or HTML table
